@@ -39,16 +39,18 @@ A GAN is trained to learn the distribution of `z` from data samples alone.
 - Real samples: transformed `z` values from data
 - Trained for 6000 epochs, batch size 256, Adam optimizer
 
-**Outputs:**
-- `gan_loss_curves.png` — Training loss curves
-- `gan_distribution.png` — Real vs generated distribution
+#### Training Loss Curves
+![GAN Loss Curves](gan_loss_curves.png)
+
+#### Real vs Generated Distribution
+![GAN Distribution](gan_distribution.png)
 
 ### Step 3 — PDF Approximation (`gan.py`, continued)
 
 After training, 50,000 samples are drawn from the generator and **Kernel Density Estimation (KDE)** is applied to approximate `p_h(z)`.
 
-**Output:**
-- `pdf_approximation.png` — KDE-estimated PDF overlaid on real data histogram
+#### Approximated PDF — KDE from Generator Samples
+![PDF Approximation](pdf_approximation.png)
 
 ## How to Run
 
@@ -57,11 +59,3 @@ pip install numpy pandas torch matplotlib scipy
 python analysis.py
 python gan.py
 ```
-
-## Output Files
-
-| File | Description |
-|---|---|
-| `gan_loss_curves.png` | GAN training loss over epochs |
-| `gan_distribution.png` | Real z vs generated z_f histogram |
-| `pdf_approximation.png` | Approximated PDF p_h(z) via KDE |
